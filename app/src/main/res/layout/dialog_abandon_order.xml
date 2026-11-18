@@ -12,7 +12,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="放弃后订单将重新开放给其他领队；历史聊天仍会保留，但不能继续发消息。"
+        android:text="@string/abandon_order_explanation"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
@@ -22,10 +22,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:hint="放弃原因"
+        android:hint="@string/abandon_order_reason_label"
         app:counterEnabled="true"
         app:counterMaxLength="200"
-        app:errorEnabled="true">
+        app:errorEnabled="true"
+        app:placeholderText="@string/abandon_order_reason_placeholder">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/editAbandonReason"
@@ -33,7 +34,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="top|start"
-            android:hint="请填写 5-200 字的放弃原因"
             android:inputType="textMultiLine|textCapSentences"
             android:maxLength="200"
             android:minLines="3" />

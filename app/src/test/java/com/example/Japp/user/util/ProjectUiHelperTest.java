@@ -25,7 +25,8 @@ public class ProjectUiHelperTest {
     @Test
     public void onlyOpenOrdersAreAvailableToLeaders() {
         assertTrue(ProjectUiHelper.isLeaderAvailableStatus(ProjectUiHelper.STATUS_OPEN));
-        assertFalse(ProjectUiHelper.isLeaderAvailableStatus(ProjectUiHelper.STATUS_MATCHING));
+        // 已有参与者的项目在领队放弃后可能保持 MATCHING；清空领队后应能重新接取。
+        assertTrue(ProjectUiHelper.isLeaderAvailableStatus(ProjectUiHelper.STATUS_MATCHING));
         assertFalse(ProjectUiHelper.isLeaderAvailableStatus(ProjectUiHelper.STATUS_CONFIRMED));
         assertFalse(ProjectUiHelper.isLeaderAvailableStatus(ProjectUiHelper.STATUS_IN_PROGRESS));
         assertFalse(ProjectUiHelper.isLeaderAvailableStatus(ProjectUiHelper.STATUS_DONE));

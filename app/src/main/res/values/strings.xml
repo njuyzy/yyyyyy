@@ -155,4 +155,9 @@
     <string name="route_planning_in_progress">正在规划步行路线…</string>
     <string name="route_plan_tap_detail">点击查看详细步行指引</string>
     <string name="route_planning_partial_fail">部分路段规划失败，已显示可用结果</string>
+
+    <!-- Abandon order dialog -->
+    <string name="abandon_order_explanation">放弃后订单将重新开放给其他领队；历史聊天仍会保留，但不能继续发消息。</string>
+    <string name="abandon_order_reason_label">放弃原因</string>
+    <string name="abandon_order_reason_placeholder">请填写 5–200 字的具体原因</string>
 </resources>

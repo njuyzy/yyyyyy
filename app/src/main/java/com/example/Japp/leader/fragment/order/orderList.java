@@ -160,8 +160,9 @@ public class orderList extends Fragment {
         txtCurrentCity = view.findViewById(R.id.txtCurrentCity);
 
         service = ApiClient.getClient().create(UserService.class);
-        adapter = new TeamListAdapter();
-        myPendingAdapter = new TeamListAdapter();
+        // 领队端接单列表与用户端拼单列表使用同一套卡片和信息层级。
+        adapter = new TeamListAdapter(true);
+        myPendingAdapter = new TeamListAdapter(true);
         adapter.setFavoriteEnabled(true);
         myPendingAdapter.setFavoriteEnabled(true);
         TeamListAdapter.OnTeamClickListener clickListener = item -> {
@@ -1136,6 +1137,7 @@ public class orderList extends Fragment {
                         for (Project project : projects) {
                             if (project != null
                                     && ProjectUiHelper.isLeaderAvailableStatus(project.getStatus())
+                                    && ProjectUiHelper.isJoinable(project)
                                     && !ProjectUiHelper.hasAssignedLeader(project.getLeaderAccountId())) {
                                 availableProjects.add(project);
                             }

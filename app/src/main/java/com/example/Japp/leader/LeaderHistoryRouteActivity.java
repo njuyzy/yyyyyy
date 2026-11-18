@@ -60,7 +60,7 @@ public class LeaderHistoryRouteActivity extends AppCompatActivity {
         txtEmpty = findViewById(R.id.txtEmpty);
         bindStatusFilter();
 
-        adapter = new TeamListAdapter();
+        adapter = new TeamListAdapter(true);
         adapter.setOnTeamClickListener(item -> {
             Intent intent = new Intent(this, orderDetailActivity.class);
             intent.putExtra(orderDetailActivity.EXTRA_PROJECT_JSON, new Gson().toJson(item.getProject()));

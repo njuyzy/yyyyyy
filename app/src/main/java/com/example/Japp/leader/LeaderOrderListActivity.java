@@ -84,7 +84,7 @@ public class LeaderOrderListActivity extends AppCompatActivity {
         txtEmpty = findViewById(R.id.txtEmpty);
 
         service = ApiClient.getClient().create(UserService.class);
-        adapter = new TeamListAdapter();
+        adapter = new TeamListAdapter(true);
         adapter.setOnTeamClickListener(item -> {
             Intent intent = new Intent(this, orderDetailActivity.class);
             intent.putExtra(orderDetailActivity.EXTRA_PROJECT_JSON,

@@ -77,3 +77,7 @@ release/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Generated demo run account cards
+docs/demo-runs/*.json
+app/src/main/java/com/example/Japp/leader-workflow-result-*.json

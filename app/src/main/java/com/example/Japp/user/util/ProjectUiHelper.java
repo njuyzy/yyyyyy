@@ -141,7 +141,10 @@ public final class ProjectUiHelper {
     }
 
     public static boolean isLeaderAvailableStatus(String status) {
-        return STATUS_OPEN.equals(normalizeStatus(status));
+        String normalized = normalizeStatus(status);
+        // MATCHING 在用户端仍属于“招募中”。领队放弃后，已有参与者的项目
+        // 可能保持 MATCHING，但只要 leaderAccountId 已清空就应重新允许接单。
+        return STATUS_OPEN.equals(normalized) || STATUS_MATCHING.equals(normalized);
     }
 
     public static boolean isLeaderAcceptedStatus(String status) {

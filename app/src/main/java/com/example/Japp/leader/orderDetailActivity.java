@@ -35,6 +35,8 @@ import com.example.Japp.user.util.AbandonDeadlineHelper;
 import com.example.Japp.user.util.AbandonReasonDialog;
 import com.example.Japp.user.util.ProjectUiHelper;
 import com.example.Japp.user.util.SessionHelper;
+import com.example.Japp.user.util.UserOrderDetailContent;
+import com.example.Japp.user.util.UserOrderPresentation;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.gson.Gson;
@@ -62,6 +64,7 @@ public class orderDetailActivity extends AppCompatActivity {
     private TextView txtStatus;
     private TextView txtRouteDetail;
     private MaterialButton btnJoin;
+    private UserOrderDetailContent detailContent;
     @Nullable
     private FrameLayout mapContainer;
     @Nullable
@@ -93,7 +96,8 @@ public class orderDetailActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_leader_order_detail);
+        // 直接复用用户端行程详情布局，避免两个角色的展示结构再次分叉。
+        setContentView(R.layout.activity_team_detail);
 
         MapsInitializer.updatePrivacyShow(getApplicationContext(), true, true);
         MapsInitializer.updatePrivacyAgree(getApplicationContext(), true);
@@ -109,6 +113,9 @@ public class orderDetailActivity extends AppCompatActivity {
         txtStatus = findViewById(R.id.txtStatus);
         txtRouteDetail = findViewById(R.id.txtRouteDetail);
         btnJoin = findViewById(R.id.btnJoin);
+        detailContent = new UserOrderDetailContent(this);
+        // 领队详情仍由进入页面时的自动刷新驱动，关闭未绑定监听器的下拉手势。
+        findViewById(R.id.userOrderRefresh).setEnabled(false);
         mapContainer = findViewById(R.id.mapContainer);
         routeMapView = findViewById(R.id.routeMapView);
         mapTapHint = findViewById(R.id.mapTapHint);
@@ -210,15 +217,12 @@ public class orderDetailActivity extends AppCompatActivity {
         String title = project.getTitle();
         txtTitle.setText(title == null || title.isEmpty() ? "研学拼单" : title);
 
-        String city = ProjectUiHelper.regionAdcodeToCity(project.getRegionAdcode());
-        String date = project.getDepartureDate() != null ? project.getDepartureDate() : "待定";
-        txtMeta.setText((city.isEmpty() ? "未知城市" : city)
-                + " · 出发 " + date
-                + "\n已有人数 " + Math.max(0, project.getCurrentMembers())
-                + " / 人数上限 " + (project.getMaxMembers() > 0
-                ? String.valueOf(project.getMaxMembers()) : "不限"));
-
-        txtStatus.setText(ProjectUiHelper.statusLabel(project.getStatus()));
+        String city = UserOrderPresentation.city(
+                ProjectUiHelper.regionAdcodeToCity(project.getRegionAdcode()));
+        String tag = UserOrderPresentation.clean(project.getTag());
+        txtMeta.setText(city.isEmpty() ? tag : city + (tag.isEmpty() ? "" : " · " + tag));
+        txtMeta.setVisibility(txtMeta.length() == 0 ? View.GONE : View.VISIBLE);
+        detailContent.bind(project);
     }
 
     private boolean hideIfCancelled() {
@@ -245,7 +249,7 @@ public class orderDetailActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null && response.body().getCode() == 1) {
                     Account account = response.body().getData();
                     if (account != null) {
-                        txtOwner.setText("发起人：" + account.getUsername());
+                        txtOwner.setText("发布者  ·  " + account.getUsername());
                     }
                 }
             }
@@ -253,7 +257,7 @@ public class orderDetailActivity extends AppCompatActivity {
             @Override
             public void onFailure(Call<Result<Account>> call, Throwable t) {
                 if (isFinishing() || isDestroyed()) return;
-                txtOwner.setText("发起人：未知");
+                txtOwner.setText("发布者  ·  昵称待完善");
             }
         });
     }
@@ -273,15 +277,18 @@ public class orderDetailActivity extends AppCompatActivity {
                 if (!response.isSuccessful() || response.body() == null
                         || response.body().getCode() != 1) {
                     txtRouteDetail.setText("暂无路线详情");
+                    detailContent.routeUnavailable();
                     return;
                 }
                 List<RouteNode> nodes = response.body().getData();
                 if (nodes == null || nodes.isEmpty()) {
                     txtRouteDetail.setText("暂无路线详情");
+                    detailContent.routeUnavailable();
                     return;
                 }
                 Collections.sort(nodes, Comparator.comparingInt(RouteNode::getVisitOrder));
                 txtRouteDetail.setText(buildRouteText(nodes));
+                detailContent.bindStops(nodes, node -> openFullscreenMap());
                 bindRouteMap(nodes);
             }
 
@@ -289,6 +296,7 @@ public class orderDetailActivity extends AppCompatActivity {
             public void onFailure(@NonNull Call<Result<List<RouteNode>>> call, @NonNull Throwable t) {
                 if (isFinishing() || isDestroyed()) return;
                 txtRouteDetail.setText("路线加载失败");
+                detailContent.routeUnavailable();
             }
         });
     }
@@ -430,11 +438,6 @@ public class orderDetailActivity extends AppCompatActivity {
         }
 
         String status = ProjectUiHelper.normalizeStatus(project.getStatus());
-        if (ProjectUiHelper.isLeaderAcceptedStatus(status)) {
-            btnJoin.setEnabled(false);
-            btnJoin.setText("已接单");
-            return;
-        }
         if (ProjectUiHelper.STATUS_DONE.equals(status)) {
             btnJoin.setEnabled(false);
             btnJoin.setText("已完成");
