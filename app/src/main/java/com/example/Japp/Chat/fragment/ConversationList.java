@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -79,8 +80,38 @@ public class ConversationList extends Fragment {
         recycler.addItemDecoration(new InsetDividerDecoration(requireContext(), 76, 16));
 
         service = ApiClient.getClient().create(UserService.class);
+        applyRoleIdentity(view);
         initCurrentUser();
         return view;
+    }
+
+    private void applyRoleIdentity(@NonNull View root) {
+        boolean leaderMode = SessionHelper.isLeaderMode(requireContext());
+        TextView titleView = root.findViewById(R.id.txtChatTitle);
+        TextView badgeView = root.findViewById(R.id.txtChatRoleBadge);
+        if (leaderMode) {
+            root.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.leader_surface));
+            if (titleView != null) {
+                titleView.setText(R.string.chat_title_leader);
+                titleView.setTextColor(ContextCompat.getColor(requireContext(), R.color.leader_primary_dark));
+            }
+            if (badgeView != null) {
+                badgeView.setText(R.string.mode_badge_leader);
+                badgeView.setBackgroundResource(R.drawable.bg_leader_badge);
+                badgeView.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            }
+        } else {
+            root.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.list_page_bg));
+            if (titleView != null) {
+                titleView.setText(R.string.chat_title_user);
+                titleView.setTextColor(ContextCompat.getColor(requireContext(), R.color.black));
+            }
+            if (badgeView != null) {
+                badgeView.setText(R.string.mode_badge_user);
+                badgeView.setBackgroundResource(R.drawable.bg_user_badge);
+                badgeView.setTextColor(ContextCompat.getColor(requireContext(), R.color.user_primary));
+            }
+        }
     }
 
     private void initCurrentUser() {

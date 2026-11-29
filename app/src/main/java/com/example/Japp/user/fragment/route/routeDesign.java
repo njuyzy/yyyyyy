@@ -994,6 +994,11 @@ public class routeDesign extends Fragment {
                 row.setOnClickListener(v -> mainMap.animateCamera(
                         CameraUpdateFactory.newLatLngZoom(point, 16f)));
             }
+            TextView guide = new TextView(requireContext());
+            guide.setText("讲解");
+            guide.setPadding(dp(8), 0, dp(8), 0);
+            guide.setOnClickListener(v -> com.example.Japp.user.AttractionGuideActivity.open(requireActivity(), node.getPoiId()));
+            row.addView(guide);
             routeStopsContainer.addView(row, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
         }

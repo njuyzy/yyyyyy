@@ -425,6 +425,7 @@ public class orderDetailActivity extends AppCompatActivity {
         btnJoin.setText("接单");
         stylePrimaryAction();
 
+        if (com.example.Japp.user.util.TripActions.bind(this, btnJoin, project, service, this::refreshProjectDetail, this::promptAbandon)) return;
         int accountId = SessionHelper.getAccountId(this);
         Integer leaderId = project.getLeaderAccountId();
         if (ProjectUiHelper.hasAssignedLeader(leaderId)) {
@@ -614,6 +615,7 @@ public class orderDetailActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (project != null) refreshProjectDetail();
         if (mapCreated && routeMapView != null) {
             try {
                 routeMapView.onResume();

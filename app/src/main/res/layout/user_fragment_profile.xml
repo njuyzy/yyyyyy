@@ -11,12 +11,31 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="36dp"
-        android:text="个人中心"
+        android:text="@string/user_profile_title"
         android:textColor="#121212"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtUserModeBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/bg_user_badge"
+        android:gravity="center"
+        android:paddingStart="9dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="9dp"
+        android:paddingBottom="3dp"
+        android:text="@string/mode_badge_user"
+        android:textColor="@color/user_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/txtTitle"
+        app:layout_constraintStart_toEndOf="@id/txtTitle"
+        app:layout_constraintTop_toTopOf="@id/txtTitle" />
 
     <ImageButton
         android:id="@+id/btnSettings"
@@ -113,18 +132,18 @@
                         android:minWidth="0dp"
                         android:paddingStart="11dp"
                         android:paddingEnd="12dp"
-                        android:text="领队模式"
+                        android:text="@string/mode_switch_to_leader"
                         android:textAllCaps="false"
-                        android:textColor="#1E72FF"
+                        android:textColor="@color/leader_primary"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        app:backgroundTint="#EAF2FF"
+                        app:backgroundTint="@color/leader_primary_soft"
                         app:cornerRadius="18dp"
                         app:icon="@drawable/ic_leader"
                         app:iconPadding="4dp"
                         app:iconSize="16dp"
-                        app:iconTint="#1E72FF"
-                        app:strokeColor="#B8D1FF"
+                        app:iconTint="@color/leader_primary"
+                        app:strokeColor="@color/leader_primary_stroke"
                         app:strokeWidth="1dp" />
                 </LinearLayout>
 

@@ -8,6 +8,7 @@ import android.view.MenuItem;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
@@ -24,6 +25,7 @@ import com.example.Japp.util.DisplayCutoutAdapter;
 import com.example.Japp.user.util.SessionHelper;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Map;
 
@@ -89,6 +91,23 @@ public class UserMainActivity extends AppCompatActivity
                 ? 0
                 : savedInstanceState != null ? savedInstanceState.getInt(STATE_POSITION, 0) : 0;
         selectedFragment(position);
+        showRoleSwitchFeedbackIfNeeded();
+    }
+
+    private void showRoleSwitchFeedbackIfNeeded() {
+        Intent intent = getIntent();
+        if (intent == null || !intent.getBooleanExtra(SessionHelper.EXTRA_ROLE_SWITCHED, false)) {
+            return;
+        }
+        intent.removeExtra(SessionHelper.EXTRA_ROLE_SWITCHED);
+        Snackbar snackbar = Snackbar.make(
+                findViewById(R.id.container),
+                R.string.mode_switched_to_user,
+                Snackbar.LENGTH_SHORT);
+        snackbar.setAnchorView(bottomNavigationView);
+        snackbar.setBackgroundTint(ContextCompat.getColor(this, R.color.user_primary));
+        snackbar.setTextColor(ContextCompat.getColor(this, R.color.white));
+        snackbar.show();
     }
 
     @Override

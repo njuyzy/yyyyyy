@@ -21,6 +21,13 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
+    <!-- 领队工作台独立主题色（深青绿），与用户端研学蓝明确区分 -->
+    <style name="AppTheme.Leader" parent="AppTheme">
+        <item name="colorPrimary">@color/leader_primary</item>
+        <item name="colorPrimaryVariant">@color/leader_primary_dark</item>
+        <item name="colorSecondary">@color/leader_primary</item>
+    </style>
+
     <style name="Widget.Japp.CompactToolbar" parent="Widget.MaterialComponents.Toolbar">
         <item name="android:minHeight">@dimen/compact_toolbar_height</item>
         <item name="android:background">@color/white</item>

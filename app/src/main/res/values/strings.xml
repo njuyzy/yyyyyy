@@ -126,11 +126,23 @@
     <string name="route_assistant_name">路线助手</string>
 
     <!-- Leader order list -->
-    <string name="leader_order_toolbar_title">可选路线</string>
+    <string name="leader_order_toolbar_title">领队接单</string>
     <string name="leader_order_my_serving_title">我已接单的路线</string>
     <string name="leader_order_my_serving_expand">展开我已接单的路线</string>
     <string name="leader_order_my_serving_collapse">收起我已接单的路线</string>
     <string name="leader_order_available_title">可接的订单</string>
+
+    <!-- Role distinction & switch feedback -->
+    <string name="mode_badge_user">用户端</string>
+    <string name="mode_badge_leader">领队端</string>
+    <string name="mode_switch_to_leader">切换为领队 ⇄</string>
+    <string name="mode_switch_to_user">切回用户端 ⇄</string>
+    <string name="mode_switched_to_leader">已切换至领队工作台</string>
+    <string name="mode_switched_to_user">已切换至用户端</string>
+    <string name="leader_profile_title">领队工作台</string>
+    <string name="user_profile_title">个人中心</string>
+    <string name="chat_title_user">消息</string>
+    <string name="chat_title_leader">领队消息</string>
 
     <!-- Order filter -->
     <string name="order_filter_title">筛选路线</string>

@@ -46,20 +46,14 @@ public class LeaderProfileFavoriteEntryTest {
     }
 
     @Test
-    public void leaderIdentityBadgeAppearsBesideName() throws Exception {
+    public void leaderIdentityBadgeAppearsInHeaderAndNotBesideName() throws Exception {
         Path projectRoot = Paths.get(System.getProperty("user.dir")).getParent();
         String layout = new String(Files.readAllBytes(
                 projectRoot.resolve("app/src/main/res/layout/leader_fragment_profile.xml")),
                 StandardCharsets.UTF_8);
 
-        int name = layout.indexOf("@+id/txtName");
-        int badge = layout.indexOf("@+id/txtLeaderBadge");
-        int region = layout.indexOf("@+id/txtStats");
-
-        assertTrue(name >= 0);
-        assertTrue(badge > name);
-        assertTrue(region > badge);
-        assertTrue(layout.contains("android:text=\"领队\""));
+        assertTrue(layout.contains("@+id/txtLeaderModeBadge"));
         assertTrue(layout.contains("@drawable/bg_leader_badge"));
+        assertTrue(!layout.contains("@+id/txtLeaderBadge"));
     }
 }

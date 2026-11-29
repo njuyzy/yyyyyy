@@ -493,6 +493,7 @@ public class TeamDetailActivity extends AppCompatActivity {
             btnJoin.setText("等待更新行程");
             return;
         }
+        if (com.example.Japp.user.util.TripActions.bind(this, btnJoin, project, service, this::refreshProject, this::promptAbandon)) return;
         String phase = UserOrderPresentation.phase(project.getStatus());
         if (phase.isEmpty() || "DONE".equals(phase) || "CANCELLED".equals(phase)) {
             btnJoin.setEnabled(false);
@@ -870,6 +871,7 @@ public class TeamDetailActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (project != null) refreshProject();
         if (mapCreated && routeMapView != null) {
             routeMapView.onResume();
             startRoadRoutePlanning();

@@ -45,11 +45,13 @@
         android:exported="false">
         <activity
             android:name=".leader.orderDetailActivity"
-            android:exported="false"/>
+            android:exported="false"
+            android:theme="@style/AppTheme.Leader"/>
         <activity
             android:name=".leader.LeaderOrderListActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.Leader" />
         <activity
             android:name=".signup"
             android:exported="false" />
@@ -76,7 +78,8 @@
             android:exported="false" />
         <activity
             android:name=".leader.LeaderMainActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/AppTheme.Leader" />
         <activity
             android:name=".user.UserMainActivity"
             android:exported="false" />
@@ -135,11 +138,13 @@
         <activity
             android:name=".leader.LeaderHistoryRouteActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.Leader" />
         <activity
             android:name=".leader.LeaderReviewListActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.Leader" />
         <activity
             android:name=".CodeLoginActivity"
             android:exported="false"
@@ -164,6 +169,8 @@
         <meta-data android:name="com.amap.api.v2.apikey" android:value="${AMAP_API_KEY}"/>
 
 
-    </application>
+    <activity android:name=".user.ReviewEditActivity" android:exported="false" />
+<activity android:name=".user.AttractionGuideActivity" android:exported="false" />
+</application>
 
 </manifest>

@@ -49,6 +49,9 @@ import okhttp3.MultipartBody;
 import okhttp3.ResponseBody;
 
 public interface UserService {
+    @GET("attractions/{poiId}/guide")
+    Call<Result<com.example.Japp.network.models.AttractionGuide>> getAttractionGuide(@Path("poiId") String poiId);
+
 
     @POST("login")
     Call<Result<LoginResponse>> login(@Body LoginRequest request);

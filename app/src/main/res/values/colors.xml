@@ -73,6 +73,18 @@
     <color name="accent_light">#64B5F6</color>
     <color name="accent_dark">#1976D2</color>
 
+    <!-- Role distinction colors: User (blue) vs Leader (deep teal) -->
+    <color name="user_primary">#1E72FF</color>
+    <color name="user_primary_soft">#EAF2FF</color>
+    <color name="user_primary_stroke">#B8D1FF</color>
+
+    <color name="leader_primary">#0F766E</color>
+    <color name="leader_primary_dark">#115E59</color>
+    <color name="leader_primary_soft">#E6F4F1</color>
+    <color name="leader_primary_stroke">#99D5CC</color>
+    <color name="leader_surface">#F1F8F6</color>
+    <color name="nav_inactive">#64748B</color>
+
     <color name="route_tag_chip_bg">#EDEFF5</color>
     <color name="route_tag_chip_text">#333333</color>
 

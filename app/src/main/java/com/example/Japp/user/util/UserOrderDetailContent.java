@@ -145,6 +145,10 @@ public final class UserOrderDetailContent {
             LinearLayout actions = new LinearLayout(activity);
             actions.setOrientation(LinearLayout.HORIZONTAL);
             details.addView(actions);
+            TextView guide = action("研学讲解");
+            details.addView(guide);
+            guide.setEnabled(node.getPoiId() != null && !node.getPoiId().trim().isEmpty());
+            guide.setOnClickListener(v -> com.example.Japp.user.AttractionGuideActivity.open(activity, node.getPoiId()));
             TextView locate = action("在地图中查看 ↗");
             actions.addView(locate, new LinearLayout.LayoutParams(0, -2, 1));
             locate.setOnClickListener(v -> listener.select(node));

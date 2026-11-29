@@ -5,7 +5,7 @@
     android:id="@+id/orderList"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/list_page_bg">
+    android:background="@color/leader_surface">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topBar"
@@ -41,7 +41,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/leader_order_toolbar_title"
-            android:textColor="@color/black"
+            android:textColor="@color/leader_primary_dark"
             android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -112,7 +112,7 @@
         android:id="@+id/tagGrid"
         android:layout_width="0dp"
         android:layout_height="180dp"
-        android:background="@color/list_page_bg"
+        android:background="@color/leader_surface"
         android:clipToPadding="false"
         android:paddingHorizontal="8dp"
         android:paddingVertical="12dp"
